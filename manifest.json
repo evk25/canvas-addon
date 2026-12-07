@@ -1,0 +1,36 @@
+{
+  "manifest_version": 2,
+  "name": "Canvas Quick Peek",
+  "version": "1.0.0",
+  "description": "Hover over any Canvas assignment in Modules or Assignments and press a keystroke to peek at its name, due date, total points, and your grade.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "canvas-quick-peek@local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "browser_action": {
+    "default_icon": "icons/icon.svg",
+    "default_title": "Canvas Quick Peek",
+    "default_popup": "src/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/courses/*"
+      ],
+      "js": [
+        "src/canvas.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
